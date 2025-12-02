@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f4f4;
+        }
+
+        /* Container for sidebar + main content */
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar styling */
+        .sidebar {
+            width: 250px;
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+        }
+
+        .sidebar h2 {
+            color: #ecf0f1;
+            margin-bottom: 20px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 15px;
+        }
+
+        .sidebar ul li a {
+            color: #ecf0f1;
+            text-decoration: none;
+            display: block;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .sidebar ul li a:hover {
+            background-color: #34495e;
+        }
+
+        /* Main content styling */
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            background: #ecf0f1;
+        }
+
+        .main-content h1 {
+            color: #333;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        body { font-family: Arial; background:#f4f4f4; margin:0; padding:0; }
+        .container { display:flex; min-height:100vh; }
+        .sidebar { width:250px; background:#2c3e50; color:#fff; padding:20px; }
+        .sidebar ul { list-style:none; padding:0; }
+        .sidebar ul li { margin-bottom:15px; }
+        .sidebar ul li a { color:#fff; text-decoration:none; display:block; }
+        .sidebar ul li a:hover { background:#34495e; padding-left:5px; }
+        .main { flex:1; padding:20px; background:#ecf0f1; }
+        form { background:#fff; padding:20px; border-radius:8px; margin-bottom:20px; }
+        form div { margin-bottom:10px; }
+        input, textarea { width:100%; padding:8px; border:1px solid #ccc; border-radius:4px; }
+        table { width:100%; border-collapse:collapse; background:#fff; }
+        th, td { border:1px solid #ccc; padding:10px; text-align:left; }
+        th { background:#2c3e50; color:#fff; }
+        img { max-width:100px; display:block; margin-bottom:5px; }
+        video { max-width:150px; display:block; }
+    </style>
+    <script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js"></script>
+
+<script>
+  tinymce.init({
+    selector: '#content',
+    height: 600,
+    plugins: 'link lists table code',
+    menubar: false,
+    toolbar:
+      'undo redo | bold italic underline | bullist numlist | link | table | code'
+  });
+</script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2>Admin Menu</h2>
+            <ul>
+                <li><a href="#">Dashboard</a></li>
+                <li><a href="/admin/home">Home Page</a></li>
+                <li><a href="/admin/products">Products</a></li>
+                <li><a href="/admin/use-cases">Use Cases</a></li>
+                <li><a href="/admin/pricing">Pricing</a></li>
+                <li><a href="/admin/contact">Contact List</a></li>
+                <li><a href="/admin/privacy-policy">Privacy Policy</a></li>
+                <li><a href="/admin/terms">Terms</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Main content -->
+        <div class="main-content">
+            <h1>Use Cases Page</h1>
+            
+            <form action="/admin/use-cases/save" method="post" enctype="multipart/form-data">
+                <div>
+                    <label>Image1:</label>
+                    <% if (data.image1) { %>
+                        <img src="/uploads/homepage/<%= data.image1 %>" width="100">
+                    <% } %>
+                    <input type="file" name="image1">
+                </div>
+                <div>
+                    <label>Title1:</label>
+                    <input type="text" name="title1" value="<%= data.title1 %>">
+                </div>
+                <div>
+                    <label>Content1:</label>
+                    <textarea name="content1"><%= data.content1 %></textarea>
+                </div>
+                <div>
+                    <label>Image2:</label>
+                    <% if (data.image2) { %>
+                        <img src="/uploads/homepage/<%= data.image2 %>" width="100">
+                    <% } %>
+                    <input type="file" name="image2">
+                </div>
+                <div>
+                    <label>Title2:</label>
+                    <input type="text" name="title2" value="<%= data.title2 %>">
+                </div>
+                <div>
+                    <label>Content2:</label>
+                    <textarea name="content2"><%= data.content2 %></textarea>
+                </div>
+                <div>
+                    <label>Image3:</label>
+                    <% if (data.image3) { %>
+                        <img src="/uploads/homepage/<%= data.image3 %>" width="100">
+                    <% } %>
+                    <input type="file" name="image3">
+                </div>
+                <div>
+                    <label>Title3:</label>
+                    <input type="text" name="title3" value="<%= data.title3 %>">
+                </div>
+                <div>
+                    <label>Content3:</label>
+                    <textarea name="content3"><%= data.content3 %></textarea>
+                </div>
+                <div>
+                    <label>Image4:</label>
+                    <% if (data.image4) { %>
+                        <img src="/uploads/homepage/<%= data.image4 %>" width="100">
+                    <% } %>
+                    <input type="file" name="image4">
+                </div>
+                <div>
+                    <label>Title4:</label>
+                    <input type="text" name="title4" value="<%= data.title4 %>">
+                </div>
+                <div>
+                    <label>Content4:</label>
+                    <textarea name="content4"><%= data.content4 %></textarea>
+                </div>
+
+                <button type="submit">Submit</button>
+            </form>
+            
+        </div>
+    </div>
+
+<script>
+function logout() {
+    localStorage.removeItem("token");
+    window.location.href = "/admin/login";
+}
+</script>
+</body>
+</html>

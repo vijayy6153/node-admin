@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login</title>
+    <style>
+        body { font-family: Arial; display:flex; justify-content:center; align-items:center; height:100vh; background:#f3f3f3; }
+        .box { background:#fff; padding:30px; width:350px; border-radius:10px; box-shadow:0 0 10px #aaa; }
+        input { width:100%; padding:10px; margin:10px 0; }
+        button { width:100%; padding:10px; background:#007bff; border:0; color:white; cursor:pointer; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Admin Login</h2>
+        <input type="email" id="email" placeholder="Email" value="admin@example.com">
+        <input type="password" id="password" placeholder="Password" value="admin123">
+        <button onclick="login()">Login</button>
+        <p id="msg" style="color:red;"></p>
+    </div>
+
+<script>
+async function login() {
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    try {
+        let res = await fetch("/admin/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password })
+        });
+
+        let data = await res.json();
+
+        if (data.token) {
+            localStorage.setItem("token", data.token);
+            document.getElementById("msg").style.color = "green";
+            document.getElementById("msg").innerText = "Login successful! Redirecting...";
+
+            // Redirect to dashboard
+            setTimeout(() => {
+                window.location.href = "/admin/dashboard";
+            }, 1000);
+        } else {
+            document.getElementById("msg").innerText = data.message || "Login failed";
+        }
+    } catch (err) {
+        console.error(err);
+        document.getElementById("msg").innerText = "Error connecting to server";
+    }
+}
+
+</script>
+
+</body>
+</html>
